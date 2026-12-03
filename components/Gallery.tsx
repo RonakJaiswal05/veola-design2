@@ -5,8 +5,8 @@ import { useRef, useState } from "react";
 import type { ImageRef } from "@/content/data";
 
 /**
- * 2×2 unit gallery (reference/mockups/unit.png): three photographs and a
- * "+ Gallery" tile that opens every photograph in a native <dialog> lightbox.
+ * Unit gallery: one large photograph, two beside it and a "+ Gallery" tile;
+ * every photograph opens in a native <dialog> lightbox.
  */
 export default function Gallery({ images }: { images: ImageRef[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -26,7 +26,7 @@ export default function Gallery({ images }: { images: ImageRef[] }) {
     <>
       <ul className="gallery">
         {shown.map((img, i) => (
-          <li key={img.src}>
+          <li key={img.src} className={i === 0 ? "gallery__lead" : undefined}>
             <button
               type="button"
               className="gallery__btn"
@@ -38,7 +38,11 @@ export default function Gallery({ images }: { images: ImageRef[] }) {
                 alt=""
                 width={img.width}
                 height={img.height}
-                sizes="(min-width: 1200px) 290px, (min-width: 900px) 24vw, 50vw"
+                sizes={
+                  i === 0
+                    ? "(min-width: 1200px) 700px, (min-width: 900px) 58vw, 100vw"
+                    : "(min-width: 1200px) 230px, (min-width: 900px) 20vw, 34vw"
+                }
               />
             </button>
           </li>
@@ -78,10 +82,7 @@ export default function Gallery({ images }: { images: ImageRef[] }) {
               sizes="(min-width: 1100px) 1100px, 100vw"
             />
             <figcaption>
-              <span>
-                {current.alt}
-                {current.placeholder ? " (placeholder photograph)" : ""}
-              </span>
+              <span>{current.alt}</span>
               {many ? (
                 <span className="lightbox__nav">
                   <button type="button" className="link-btn on-dark-link" onClick={() => go(-1)}>

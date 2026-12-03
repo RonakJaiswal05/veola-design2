@@ -14,8 +14,6 @@ export type ImageRef = {
   alt: string;
   width: number;
   height: number;
-  /** true while the photo is a placeholder from the Indonesia library */
-  placeholder?: boolean;
 };
 
 export const site = {
@@ -35,32 +33,69 @@ export const site = {
   secondaryCta: "Explore the yarns",
 };
 
+/**
+ * Real Indorama photography.
+ * - Indonesia unit (PT Indo-Rama Synthetics, Purwakarta): the edited mill set and the drone set.
+ * - Uzbekistan unit (Indorama Kokand Textile): stills from IKT’s own film, including its
+ *   cotton-harvest footage, which this site uses for the Field chapter.
+ * - Turkey unit: no photographs supplied yet.
+ * Alt text describes what is in the picture, nothing more.
+ */
+const img = (src: string, width: number, height: number, alt: string): ImageRef => ({
+  src: `/images/${src}`,
+  width,
+  height,
+  alt,
+});
+
 export const photos = {
-  ringFrames: {
-    src: "/images/ring_frames.jpg",
-    alt: "Rows of ring spinning frames with yarn bobbins in an Indorama spinning hall",
-    width: 606,
-    height: 404,
-    placeholder: true,
-  },
-  millAisle: {
-    src: "/images/mill_aisle.jpg",
-    alt: "A long aisle between spinning frames in an Indorama mill",
-    width: 588,
-    height: 390,
-    placeholder: true,
-  },
-  cottonBales: {
-    src: "/images/cotton_bales.jpg",
-    alt: "Opened cotton bales laid out in front of blowroom machinery",
-    width: 676,
-    height: 449,
-    placeholder: true,
-  },
+  /* field (stills from the Indorama Kokand Textile film) */
+  fieldHarvest: img("hero-poster.jpg", 1920, 1080, "A cotton picker moving through a field of open cotton bolls"),
+  fieldCotton: img("field-cotton.jpg", 1920, 880, "Open cotton bolls across a field at harvest time"),
+  fieldAerial: img("field-aerial.jpg", 1920, 1080, "A cotton field seen from above, a picker working along the rows"),
+  fieldBale: img("field-bale.jpg", 1920, 1080, "A round bale of harvested cotton rolling out of a cotton picker"),
+  fieldBalesDusk: img("field-bales-dusk.jpg", 1920, 880, "Rows of wrapped round cotton bales stored in the open at dusk"),
+
+  /* Uzbekistan unit, Kokand (stills from the Indorama Kokand Textile film) */
+  uzAerial: img("uz-aerial.jpg", 1920, 1080, "The Indorama Kokand Textile mill seen from the air"),
+  uzEntrance: img("uz-entrance.jpg", 1920, 1080, "The Indorama sign and flags at the entrance of the Kokand mill"),
+  uzBaleOpener: img("uz-bale-opener.jpg", 1920, 1080, "Opened cotton bales laid out in front of a bale-opening machine"),
+  uzSliver: img("uz-sliver.jpg", 1920, 1080, "Close-up of soft white cotton sliver"),
+  uzSpinning: img("uz-spinning.jpg", 1920, 1080, "A long aisle between ring spinning frames, an operator walking along it"),
+  uzBobbins: img("uz-bobbins.jpg", 1920, 1080, "Rows of bobbins hanging above the spinning frames"),
+  uzCones: img("uz-cones.jpg", 1920, 1080, "Cones of finished cotton yarn"),
+  uzLab: img("uz-lab.jpg", 1920, 1080, "A technician at a yarn testing instrument in a laboratory"),
+
+  /* Indonesia unit, Purwakarta (edited mill set and drone set) */
+  aerialPlant: img("aerial-plant.jpg", 2560, 1707, "The Indo-Rama Synthetics spun yarns plant seen from the air"),
+  aerialSign: img("aerial-sign.jpg", 2000, 1333, "Sign reading PT Indo-Rama Synthetics, Spun Yarns Division, on a mill building"),
+  aerialWide: img("aerial-wide.jpg", 2400, 1600, "Mill buildings among green fields, seen from the air"),
+  gate: img("gate.jpg", 2000, 1335, "The Indorama entrance gate, with a reflecting pool in front"),
+  headOffice: img("head-office.jpg", 2000, 1335, "An office building with the Indorama name, flags and a landscaped forecourt"),
+  millAisle: img("mill-aisle.jpg", 2560, 1709, "A long aisle between ring spinning frames under bright factory lighting"),
+  carding: img("carding.jpg", 2000, 1335, "A row of carding machines with sliver cans in front"),
+  combing: img("combing.jpg", 2000, 1335, "A row of combing machines with laps of cotton on top"),
+  drawframe: img("drawframe.jpg", 2000, 1335, "A drawframe feeding cotton sliver into orange cans"),
+  sliverCans: img("sliver-cans.jpg", 2000, 1335, "Coils of cotton sliver in cans between rows of machines"),
+  sliverClose: img("sliver-close.jpg", 2000, 1335, "Close-up of cotton sliver coiled in cans"),
+  draftingArms: img("drafting-arms.jpg", 2000, 1335, "Drafting arms along a ring spinning frame"),
+  ringFrames: img("ring-frames.jpg", 2400, 1602, "Ring spinning frames with full bobbins along the top"),
+  ringFramesRow: img("ring-frames-row.jpg", 2400, 1602, "A ring spinning frame seen along its length"),
+  ringFramesFront: img("ring-frames-front.jpg", 2000, 1335, "Full bobbins across the front of a ring spinning frame"),
+  spindlesClose: img("spindles-close.jpg", 2000, 1335, "Close-up of yarn running down to the spindles of a ring frame"),
+  winders: img("winders.jpg", 2000, 1335, "A row of automatic winding machines"),
+  windingLine: img("winding-line.jpg", 2000, 1335, "Cones of yarn collected at the end of a winding line"),
+  conesStack: img("cones-stack.jpg", 2400, 1602, "Cones of white cotton yarn standing close together"),
+  conesRows: img("cones-rows.jpg", 1600, 2397, "Rows of cotton yarn cones seen from above"),
+  labTester: img("lab-tester.jpg", 2000, 1335, "A yarn testing instrument and its computer in a laboratory"),
+  labTensile: img("lab-tensile.jpg", 1400, 2097, "A yarn strength testing instrument in a laboratory"),
 } satisfies Record<string, ImageRef>;
 
-/** Hero video loop. Copy images/source/hero.mp4 to public/media/hero.mp4 and set this to "/media/hero.mp4". */
-export const heroVideo: Maybe<string> = null;
+/** Muted hero loop (field to mill, cut from the Indorama Kokand Textile film), with a portrait cut for phones. */
+export const heroVideo: Maybe<string> = "/media/hero.mp4";
+export const heroVideoPortrait: Maybe<string> = "/media/hero-portrait.mp4";
+/** The hero still: the loop’s first frame, shown before the loop starts and to visitors who ask for reduced motion. */
+export const heroPoster = photos.fieldHarvest;
 
 export const nav = [
   {
@@ -128,6 +163,16 @@ export const processStages = [
   },
 ] as const;
 
+/** One photograph per production stage (home Mill chapter). */
+export const stagePhotos: Record<number, ImageRef> = {
+  1: photos.uzBaleOpener,
+  2: photos.uzBaleOpener,
+  3: photos.carding,
+  4: photos.combing,
+  5: photos.draftingArms,
+  6: photos.winders,
+};
+
 export const fabrics = {
   knitting: {
     label: "Knitting yarns, waxed",
@@ -173,8 +218,11 @@ export type Unit = {
   entity: string;
   /** degrees east, used only to place units west to east */
   longitude: number;
-  photo: ImageRef;
+  /** null until Indorama supplies photographs of this unit. */
+  photo: Maybe<ImageRef>;
   gallery: ImageRef[];
+  /** Where the unit’s photographs come from. */
+  photoSource: Maybe<string>;
   facts: {
     established: Maybe<string>;
     spindles: Maybe<string>;
@@ -195,8 +243,6 @@ export type Unit = {
   mapQuery: string;
 };
 
-const sharedGallery = [photos.ringFrames, photos.cottonBales, photos.millAisle];
-
 export const units: Unit[] = [
   {
     slug: "turkey",
@@ -205,8 +251,9 @@ export const units: Unit[] = [
     cityShort: "Çorlu",
     entity: "Indorama İplik",
     longitude: 27.8,
-    photo: photos.ringFrames,
-    gallery: sharedGallery,
+    photo: null,
+    gallery: [],
+    photoSource: null,
     facts: { established: null, spindles: null, capacity: null, products: null },
     milestones: [],
     processes: null,
@@ -223,8 +270,17 @@ export const units: Unit[] = [
     cityShort: "Kokand",
     entity: "Indorama Kokand Textile",
     longitude: 70.9,
-    photo: photos.cottonBales,
-    gallery: sharedGallery,
+    photo: photos.uzAerial,
+    gallery: [
+      photos.uzSpinning,
+      photos.uzBaleOpener,
+      photos.uzCones,
+      photos.uzEntrance,
+      photos.uzSliver,
+      photos.uzBobbins,
+      photos.uzLab,
+    ],
+    photoSource: "Stills from Indorama Kokand Textile’s film.",
     facts: { established: null, spindles: null, capacity: null, products: "Cotton yarn" },
     milestones: [],
     processes: null,
@@ -244,8 +300,21 @@ export const units: Unit[] = [
     cityShort: "Purwakarta",
     entity: "PT Indo-Rama Synthetics Tbk",
     longitude: 107.4,
-    photo: photos.millAisle,
-    gallery: sharedGallery,
+    photo: photos.aerialPlant,
+    gallery: [
+      photos.millAisle,
+      photos.drawframe,
+      photos.conesStack,
+      photos.aerialSign,
+      photos.carding,
+      photos.combing,
+      photos.draftingArms,
+      photos.ringFrames,
+      photos.winders,
+      photos.labTester,
+      photos.gate,
+    ],
+    photoSource: "Photographs from the Indonesia unit.",
     facts: {
       established: null,
       spindles: null,
@@ -349,7 +418,7 @@ export const yarns: Yarn[] = [
       { title: "Spec sheet", kind: "Spec sheet", href: null, date: null, size: null },
       { title: "Certificate", kind: "Certificate", href: null, date: null, size: null },
     ],
-    photo: photos.ringFrames,
+    photo: photos.windingLine,
     metaDescription:
       "Veola Combed Compact for knitting: 100% cotton, combed and compact ring-spun, waxed for circular knitting. Request a quote or sample.",
   },
@@ -378,7 +447,7 @@ export const yarns: Yarn[] = [
       { title: "Spec sheet", kind: "Spec sheet", href: null, date: null, size: null },
       { title: "Certificate", kind: "Certificate", href: null, date: null, size: null },
     ],
-    photo: photos.millAisle,
+    photo: photos.spindlesClose,
     metaDescription:
       "Veola Combed Compact for weaving: 100% cotton, combed and compact ring-spun, unwaxed for poplin, chambray and oxford. Request a quote or sample.",
   },

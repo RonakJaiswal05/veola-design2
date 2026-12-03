@@ -79,7 +79,7 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
               alt={y.photo.alt}
               width={y.photo.width}
               height={y.photo.height}
-              sizes="(min-width: 1200px) 660px, (min-width: 1024px) 55vw, 100vw"
+              sizes="(min-width: 1200px) 700px, (min-width: 1024px) 58vw, 100vw"
               priority
             />
           </div>

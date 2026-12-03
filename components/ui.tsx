@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Maybe } from "@/content/data";
+import type { ImageRef, Maybe } from "@/content/data";
 
 export const TBC_TEXT = "To be confirmed by Indorama";
 
@@ -16,6 +17,39 @@ export function TbcBar({ width = 140 }: { width?: number }) {
       <span className="tbc-bar" style={{ ["--bar" as string]: `${width}px` }} aria-hidden="true" />
       <span className="sr-only">{TBC_TEXT}</span>
     </>
+  );
+}
+
+/** Neutral tile where a unit’s own photographs will go. Never another unit’s photo. */
+export function PhotoToCome({ label = "Photographs of this unit to be supplied by Indorama" }: { label?: string }) {
+  return (
+    <div className="photo-tbc">
+      <span>{label}</span>
+    </div>
+  );
+}
+
+/** A photograph with a short caption, cropped to a fixed ratio. */
+export function PhotoFigure({
+  photo,
+  caption,
+  ratio = "3x2",
+  sizes,
+  className = "",
+}: {
+  photo: ImageRef;
+  caption?: ReactNode;
+  ratio?: "3x2" | "16x9" | "4x5" | "21x9";
+  sizes: string;
+  className?: string;
+}) {
+  return (
+    <figure className={`photo-fig photo-fig--${ratio} ${className}`.trim()}>
+      <div className="photo-fig__img">
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={sizes} />
+      </div>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
   );
 }
 
@@ -63,16 +97,19 @@ export function PageHead({
   title,
   intro,
   chapter,
+  photo,
   children,
 }: {
   crumbs: Crumb[];
   title: ReactNode;
   intro?: ReactNode;
   chapter?: ChapterRef;
+  /** A full-bleed photograph closing the band. */
+  photo?: ImageRef;
   children?: ReactNode;
 }) {
   return (
-    <header className="page-band on-dark">
+    <header className={`page-band on-dark${photo ? " page-band--photo" : ""}`}>
       <div className="wrap">
         <Breadcrumb items={crumbs} />
         <div className="page-band__body">
@@ -82,6 +119,18 @@ export function PageHead({
           {children}
         </div>
       </div>
+      {photo ? (
+        <figure className="page-band__photo">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes="100vw"
+            priority
+          />
+        </figure>
+      ) : null}
     </header>
   );
 }

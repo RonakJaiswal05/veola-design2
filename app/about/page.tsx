@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { EnquiryBand, PageHead, Tbc } from "@/components/ui";
-import { newsItems, site } from "@/content/data";
+import { EnquiryBand, PageHead, PhotoFigure, Tbc } from "@/components/ui";
+import { newsItems, photos, site } from "@/content/data";
 
 export const metadata: Metadata = {
   title: "About Veola",
@@ -18,7 +18,11 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
-      <PageHead crumbs={[{ label: "About" }]} title="Veola, an Indorama product" />
+      <PageHead
+        crumbs={[{ label: "About" }]}
+        title="Veola, an Indorama product"
+        photo={photos.gate}
+      />
 
       <section className="section section--rule" aria-labelledby="name-h" style={{ paddingTop: 48 }}>
         <div className="wrap split split--5-7">
@@ -59,6 +63,12 @@ export default function AboutPage() {
                 Visit indorama.com
               </a>
             </p>
+            <PhotoFigure
+              className="mt-40"
+              photo={photos.aerialSign}
+              caption="The spun yarns division, Purwakarta, Indonesia"
+              sizes="(min-width: 1200px) 500px, (min-width: 900px) 42vw, 100vw"
+            />
           </div>
           <ol className="timeline" aria-label="Milestones">
             {timeline.map((t) => (

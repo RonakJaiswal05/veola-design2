@@ -1,37 +1,24 @@
 import Image from "next/image";
-import { heroVideo, photos } from "@/content/data";
+import HeroVideo from "@/components/HeroVideo";
+import { heroPoster, heroVideo, heroVideoPortrait } from "@/content/data";
 
 /**
- * Full-bleed hero picture. When `heroVideo` is set in content/data.ts, a muted
- * loop plays over the same photograph (used as its poster). Visitors who ask
- * for reduced motion keep the still photograph (see .hero-b__video in CSS).
+ * Full-bleed hero: the loop’s first frame as a priority still, and the muted
+ * field-to-mill loop over it once the page is interactive. Visitors who ask for
+ * reduced motion, or for reduced data, keep the still.
  */
 export default function HeroMedia() {
-  const poster = photos.millAisle;
   return (
     <>
       <Image
         className="hero-b__img"
-        src={poster.src}
-        alt={poster.alt}
+        src={heroPoster.src}
+        alt={heroPoster.alt}
         fill
         priority
         sizes="100vw"
-        quality={85}
       />
-      {heroVideo ? (
-        <video
-          className="hero-b__video"
-          src={heroVideo}
-          poster={poster.src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-      ) : null}
+      {heroVideo ? <HeroVideo src={heroVideo} srcPortrait={heroVideoPortrait ?? heroVideo} /> : null}
     </>
   );
 }

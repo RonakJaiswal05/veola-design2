@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
-import { Tbc, Value } from "@/components/ui";
+import { PhotoToCome, Tbc, Value } from "@/components/ui";
 import { unitBySlug, units } from "@/content/data";
 
 // Every param is prerendered from content/data.ts; navigation may block on the shell.
@@ -33,15 +33,20 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
 
   return (
     <>
-      <section className="unit-hero on-dark" aria-labelledby="unit-title">
-        <Image
-          className="unit-hero__img"
-          src={u.photo.src}
-          alt={u.photo.alt}
-          fill
-          sizes="100vw"
-          priority
-        />
+      <section
+        className={`unit-hero on-dark${u.photo ? "" : " unit-hero--plain"}`}
+        aria-labelledby="unit-title"
+      >
+        {u.photo ? (
+          <Image
+            className="unit-hero__img"
+            src={u.photo.src}
+            alt={u.photo.alt}
+            fill
+            sizes="100vw"
+            priority
+          />
+        ) : null}
         <div className="wrap unit-hero__text">
           <nav className="unit-hero__crumb" aria-label="Breadcrumb">
             <ol>
@@ -136,11 +141,15 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
             ) : null}
           </div>
           <div>
-            <h2 className="sr-only">Gallery</h2>
-            <Gallery images={u.gallery} />
-            <p className="t-small t-slate mt-16">
-              Placeholder photographs from the Indonesia library. Each unit will show its own.
-            </p>
+            <h2 className="sr-only">Photographs of this unit</h2>
+            {u.gallery.length ? (
+              <>
+                <Gallery images={u.gallery} />
+                {u.photoSource ? <p className="t-small t-slate mt-16">{u.photoSource}</p> : null}
+              </>
+            ) : (
+              <PhotoToCome />
+            )}
           </div>
         </div>
       </section>

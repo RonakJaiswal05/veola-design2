@@ -2023,7 +2023,7 @@ a:hover {
   }
 }
 
-/* unit hero: full-bleed photo under a flat Ink overlay (reference/mockups/unit.png) */
+/* unit hero: full-bleed photo under an Ink gradient scrim (reference/mockups/unit.png) */
 .unit-hero {
   position: relative;
   isolation: isolate;
@@ -2639,16 +2639,98 @@ a:hover {
   object-fit: cover;
   z-index: -2;
 }
+/* Scrim: the film stays bright at the top right; it deepens where the type
+   sits (bottom, and the left on wide screens). Checked against a pure-white
+   frame (the sliver and cone shots): the lead keeps >= 4.5:1, the headline >= 3:1. */
 .hero-b::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(31 42 68 / 0.64);
+  background: linear-gradient(
+    180deg,
+    rgb(31 42 68 / 0.38) 0%,
+    rgb(31 42 68 / 0.5) 22%,
+    rgb(31 42 68 / 0.7) 45%,
+    rgb(31 42 68 / 0.9) 100%
+  );
+}
+@media (min-width: 900px) {
+  .hero-b::before {
+    background:
+      linear-gradient(90deg, rgb(31 42 68 / 0.55) 0%, rgb(31 42 68 / 0.38) 48%, rgb(31 42 68 / 0) 85%),
+      linear-gradient(
+        0deg,
+        rgb(31 42 68 / 0.9) 0,
+        rgb(31 42 68 / 0.7) 240px,
+        rgb(31 42 68 / 0.55) 520px,
+        rgb(31 42 68 / 0.2) 760px
+      );
+  }
+}
+/* Wide screens: the type ends by 55% of the width, so the scrim lives on the left
+   and along the chapter bar, and the right half of the film plays nearly clear.
+   Worst case over a pure-white frame (measured 1280-1920): headline >= 3:1, lead >= 4.5:1. */
+@media (min-width: 1280px) {
+  .hero-b::before {
+    background:
+      linear-gradient(90deg, rgb(31 42 68 / 0.75) 0%, rgb(31 42 68 / 0.66) 56%, rgb(31 42 68 / 0) 84%),
+      linear-gradient(0deg, rgb(31 42 68 / 0.85) 0, rgb(31 42 68 / 0.5) 160px, rgb(31 42 68 / 0) 420px);
+  }
+}
+.hero-b__img {
+  object-position: 56% 50%;
+}
+@media (min-width: 768px) {
+  .hero-b__img {
+    object-position: 50% 50%;
+  }
+}
+/* the loop fades in over its own first frame once it is actually playing */
+.hero-b__video {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.hero-b__video[data-state="playing"],
+.hero-b__video[data-state="paused"] {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-b__video {
     display: none;
+  }
+}
+.hero-b__toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: var(--radius);
+  background: rgb(31 42 68 / 0.45);
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.hero-b__toggle:hover {
+  background: rgb(31 42 68 / 0.75);
+  border-color: var(--white);
+}
+.hero-b__toggle:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .hero-b__toggle {
+    top: 24px;
+    right: 32px;
   }
 }
 .hero-b__inner {
@@ -2807,49 +2889,92 @@ a:hover {
   color: var(--ink);
 }
 
-/* mill: the stages, the compact note, the units */
+/* mill: the stages as a photographic strip, the compact note, the units */
 .stages {
-  margin-top: 56px;
+  margin-top: 48px;
   border-top: 1px solid rgb(255 255 255 / 0.18);
 }
 .stage {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 4px 16px;
-  padding-block: 24px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px;
+  align-items: start;
+  padding-block: 20px;
   border-bottom: 1px solid rgb(255 255 255 / 0.18);
 }
+.stage__photo {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.06);
+}
+.stage__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
 .stage__n {
-  grid-row: span 2;
+  display: block;
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1;
   color: var(--veola-lavender);
 }
 .stage__name {
+  margin-top: 8px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 22px;
-  line-height: 30px;
+  font-size: 20px;
+  line-height: 28px;
 }
 .stage__text {
+  margin-top: 6px;
   color: rgb(255 255 255 / 0.84);
 }
-@media (min-width: 900px) {
+@media (min-width: 600px) {
+  .stage__photo img {
+    aspect-ratio: 3 / 2;
+  }
   .stage {
-    grid-template-columns: 96px minmax(0, 320px) 1fr;
-    align-items: baseline;
-    gap: 32px;
-    padding-block: 28px;
+    gap: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .stage {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .stage__photo img {
+    aspect-ratio: 4 / 5;
+  }
+  .stage__body {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
   }
   .stage__n {
-    grid-row: auto;
-    font-size: 56px;
+    font-size: 40px;
   }
   .stage__name {
-    font-size: 26px;
-    line-height: 34px;
+    margin-top: 12px;
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .stage__text {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 24px;
   }
 }
 .compact-note {
@@ -2869,8 +2994,9 @@ a:hover {
   margin-top: 72px;
 }
 .band-photo img {
+  display: block;
   width: 100%;
-  height: clamp(220px, 30vw, 420px);
+  height: clamp(260px, 40vw, 600px);
   object-fit: cover;
 }
 .mill-units {
@@ -3208,4 +3334,185 @@ a:hover {
     gap: 64px;
     min-height: 640px;
   }
+}
+
+/* ---------- real photography layer ---------- */
+/* field chapter: three harvest photographs under the lead photo */
+.field-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+}
+.field-strip li:first-child {
+  grid-column: 1 / -1;
+}
+.field-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.field-strip li:first-child img {
+  aspect-ratio: 16 / 9;
+}
+.field-strip figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--slate);
+}
+@media (min-width: 768px) {
+  .field-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .field-strip li:first-child {
+    grid-column: auto;
+  }
+  .field-strip li:first-child img {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* yarn chapter: one wide photograph of cones */
+.yarn-photo {
+  margin-top: 40px;
+}
+.yarn-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+@media (min-width: 768px) {
+  .yarn-photo img {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* Turkey and any unit without photographs: a neutral, designed tile */
+.photo-tbc {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--warm-grey-30);
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 22px;
+}
+.photo-tbc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/pattern/weave-tint.png");
+  background-size: 138px auto;
+  opacity: 0.35;
+}
+.photo-tbc span {
+  max-width: 22ch;
+}
+.on-dark .photo-tbc {
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.8);
+}
+.on-dark .photo-tbc::before {
+  background-image: url("/pattern/weave-white.png");
+  opacity: 0.08;
+}
+.unit-hero--plain::before {
+  background-image: url("/pattern/weave-white.png");
+  background-size: 138px auto;
+  opacity: 0.07;
+}
+
+/* page band closing on a full-bleed photograph */
+.page-band--photo {
+  padding-bottom: 0;
+}
+.page-band--photo .page-band__body {
+  padding-bottom: 48px;
+}
+.page-band__photo img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 34vw, 520px);
+  object-fit: cover;
+}
+@media (min-width: 1200px) {
+  .page-band--photo .page-band__body {
+    padding-bottom: 72px;
+  }
+}
+
+/* captioned photographs inside pages */
+.photo-fig__img {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--warm-grey);
+}
+.photo-fig__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.photo-fig--3x2 .photo-fig__img img {
+  aspect-ratio: 3 / 2;
+}
+.photo-fig--16x9 .photo-fig__img img {
+  aspect-ratio: 16 / 9;
+}
+.photo-fig--4x5 .photo-fig__img img {
+  aspect-ratio: 4 / 5;
+}
+.photo-fig--21x9 .photo-fig__img img {
+  aspect-ratio: 21 / 9;
+}
+.photo-fig figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--slate);
+}
+.photo-pair {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .photo-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* gallery: a lead photograph across the top, then two and the "+ Gallery" tile */
+.gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gallery__lead {
+  grid-column: 1 / -1;
+}
+.gallery__lead .gallery__btn {
+  aspect-ratio: 3 / 2;
+}
+.gallery__btn {
+  border-radius: var(--radius);
+}
+.gallery__btn:focus-visible {
+  outline: 2px solid var(--veola-teal-deep);
+  outline-offset: 2px;
+}
+.gallery__more {
+  font-size: 16px;
 }

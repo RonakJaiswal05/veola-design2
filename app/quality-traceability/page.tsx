@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProcessLine from "@/components/ProcessLine";
-import { DownloadItem, EnquiryBand, PageHead, Tbc, Value } from "@/components/ui";
-import { qualityParameters, resources, units } from "@/content/data";
+import { DownloadItem, EnquiryBand, PageHead, PhotoFigure, Tbc, Value } from "@/components/ui";
+import { photos, qualityParameters, resources, units } from "@/content/data";
 
 export const metadata: Metadata = {
   title: "Quality and traceability",
@@ -24,7 +24,8 @@ export default function QualityPage() {
   return (
     <>
       <PageHead crumbs={[{ label: "Quality & Traceability" }]}
-        chapter={{ n: 1, name: "Field" }} title="From bale to cone, controlled">
+        chapter={{ n: 1, name: "Field" }} title="From bale to cone, controlled"
+        photo={photos.sliverCans}>
         <nav className="on-page mt-24" aria-label="On this page">
           <ul>
             {sections.map((s) => (
@@ -86,6 +87,18 @@ export default function QualityPage() {
           <p className="t-small t-slate mt-16">
             Detection technology at each unit to be confirmed by Indorama.
           </p>
+          <div className="photo-pair mt-48">
+            <PhotoFigure
+              photo={photos.uzBaleOpener}
+              caption="Cotton laid out for opening, Uzbekistan unit"
+              sizes="(min-width: 1200px) 588px, (min-width: 768px) 48vw, 100vw"
+            />
+            <PhotoFigure
+              photo={photos.carding}
+              caption="Carding, Indonesia unit"
+              sizes="(min-width: 1200px) 588px, (min-width: 768px) 48vw, 100vw"
+            />
+          </div>
         </div>
       </section>
 
@@ -99,6 +112,12 @@ export default function QualityPage() {
               The quality parameters published for each Veola yarn. Values, test methods and the
               testing lab come from Indorama’s spec sheets.
             </p>
+            <PhotoFigure
+              className="mt-32"
+              photo={photos.labTester}
+              caption="Yarn testing laboratory, Indonesia unit"
+              sizes="(min-width: 1200px) 500px, (min-width: 900px) 42vw, 100vw"
+            />
           </div>
           <table className="spec">
             <caption className="sr-only">Quality parameters</caption>

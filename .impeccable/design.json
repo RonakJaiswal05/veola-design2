@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T00:00:00Z",
+  "generatedAt": "2026-12-03T12:00:00Z",
   "title": "Design System: Veola, Concept B \"Field to Fabric\"",
   "extensions": {
     "colorMeta": {
@@ -284,9 +284,23 @@
         "name": "thread-scroll",
         "value": "--drawn clip, one update per animation frame, reading line at 62% of viewport height",
         "purpose": "The only scroll-linked effect; reduced motion sets --drawn to 100%."
+      },
+      {
+        "name": "film-fade-in",
+        "value": "opacity 700ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hero film fades in over its own first frame once it is playing; never loaded for reduced motion or Save-Data."
+      },
+      {
+        "name": "hero-film",
+        "value": "muted, looped, inline; 1280x720 landscape, 540x960 portrait below 768px in portrait; loaded after hydration",
+        "purpose": "The only non-scroll motion; a 44px pause/play toggle controls it (WCAG 2.2.2)."
       }
     ],
     "breakpoints": [
+      {
+        "name": "sm",
+        "value": "600px"
+      },
       {
         "name": "md",
         "value": "768px"
@@ -296,14 +310,50 @@
         "value": "900px"
       },
       {
+        "name": "stages",
+        "value": "1024px"
+      },
+      {
         "name": "lg",
         "value": "1200px"
+      },
+      {
+        "name": "hero-wide",
+        "value": "1280px"
       },
       {
         "name": "thread-margin",
         "value": "1360px"
       }
-    ]
+    ],
+    "scrims": [
+      {
+        "name": "hero-mobile",
+        "value": "linear-gradient(180deg, rgb(31 42 68 / 0.38) 0%, rgb(31 42 68 / 0.5) 22%, rgb(31 42 68 / 0.7) 45%, rgb(31 42 68 / 0.9) 100%)",
+        "purpose": "Home hero below 900px."
+      },
+      {
+        "name": "hero-900",
+        "value": "linear-gradient(90deg, rgb(31 42 68 / 0.55) 0%, rgb(31 42 68 / 0.38) 48%, rgb(31 42 68 / 0) 85%), linear-gradient(0deg, rgb(31 42 68 / 0.9) 0, rgb(31 42 68 / 0.7) 240px, rgb(31 42 68 / 0.55) 520px, rgb(31 42 68 / 0.2) 760px)",
+        "purpose": "Home hero 900 to 1279px."
+      },
+      {
+        "name": "hero-wide",
+        "value": "linear-gradient(90deg, rgb(31 42 68 / 0.75) 0%, rgb(31 42 68 / 0.66) 56%, rgb(31 42 68 / 0) 84%), linear-gradient(0deg, rgb(31 42 68 / 0.85) 0, rgb(31 42 68 / 0.5) 160px, rgb(31 42 68 / 0) 420px)",
+        "purpose": "Home hero from 1280px; right half of the film nearly clear. Checked over a pure-white frame: headline >= 3:1, lead >= 4.5:1."
+      },
+      {
+        "name": "unit-hero",
+        "value": "linear-gradient(180deg, rgb(31 42 68 / 0) 30%, rgb(31 42 68 / 0.6) 100%), rgb(31 42 68 / 0.4)",
+        "purpose": "Unit page hero photograph."
+      }
+    ],
+    "photoProvenance": {
+      "indonesia": "PT Indo-Rama Synthetics, Purwakarta: client 'JPEG Edited' mill set and 2023 drone set.",
+      "uzbekistan": "Indorama Kokand Textile: stills from IKT's own film (also the Field harvest stills and the hero film); frames chosen to avoid burned-in subtitles and on-screen figures.",
+      "turkey": "None supplied; neutral photo-to-come tile.",
+      "excluded": "Certificate-wall photograph: certificate names on it are unconfirmed."
+    }
   },
   "components": [
     {
@@ -355,6 +405,14 @@
       "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 32px; background: #1F2A44; border-bottom: 1px solid rgb(255 255 255 / 0.1); font-family: 'Noto Sans', Arial, sans-serif; } .ds-logo { color: #FFFFFF; font-size: 22px; } .ds-header nav { display: flex; gap: 24px; } .ds-header a { color: rgb(255 255 255 / 0.88); text-decoration: none; font-size: 16px; } .ds-header a:hover, .ds-header a[aria-current=\"page\"] { color: #FFFFFF; } .ds-header a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }"
     },
     {
+      "name": "Hero film toggle",
+      "kind": "button",
+      "refersTo": "hero-film-toggle",
+      "description": "Pause/play for the muted hero loop, top right of the hero.",
+      "html": "<div class=\"ds-hero\"><button class=\"ds-film-toggle\" type=\"button\" aria-label=\"Pause the background film\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M5.5 3.5v11M12.5 3.5v11\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button></div>",
+      "css": ".ds-hero { position: relative; height: 160px; background: linear-gradient(180deg, rgb(31 42 68 / 0.38), rgb(31 42 68 / 0.9)), #8A9A7A; } .ds-film-toggle { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 2px; background: rgb(31 42 68 / 0.45); color: #FFFFFF; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-film-toggle:hover { background: rgb(31 42 68 / 0.75); border-color: #FFFFFF; } .ds-film-toggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
       "name": "Chapter title",
       "kind": "custom",
       "refersTo": "chapter",
@@ -369,15 +427,33 @@
       "description": "CSS-drawn, pinked-edge fabric sample (chambray shown) with its underlined name.",
       "html": "<a class=\"ds-swatch-card\" href=\"#\"><span class=\"ds-swatch\"></span><span class=\"ds-swatch-name\">Chambray</span></a>",
       "css": ".ds-swatch-card { display: block; width: 200px; text-decoration: none; color: #0B6E6C; } .ds-swatch { --z: 5px; display: block; aspect-ratio: 1 / 1; background-color: #0B6E6C; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M2 0h2v2H2zM0 2h2v2H0z' fill='%23ffffff' fill-opacity='.5'/%3E%3C/svg%3E\"); background-size: 4px 4px; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-swatch-card:hover .ds-swatch { transform: translateY(-4px); } .ds-swatch-name { display: inline-block; margin-top: 12px; font-family: 'Noto Sans Display', 'Noto Sans', Arial, sans-serif; font-size: 22px; line-height: 30px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .ds-swatch-card:focus-visible { outline: 2px solid #0B6E6C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Photo to come",
+      "kind": "card",
+      "refersTo": "photo-to-come",
+      "description": "Neutral tile for a unit with no photographs yet (Turkey).",
+      "html": "<div class=\"ds-photo-tbc\"><span>Photographs of this unit to be supplied by Indorama</span></div>",
+      "css": ".ds-photo-tbc { display: flex; align-items: flex-end; width: 280px; aspect-ratio: 4 / 3; padding: 20px; border-radius: 2px; background: #F5F4F2; color: #5C6670; font-family: 'Noto Sans', Arial, sans-serif; font-size: 14px; line-height: 22px; } .ds-photo-tbc span { max-width: 22ch; }"
+    },
+    {
+      "name": "Photo figure",
+      "kind": "card",
+      "refersTo": "photo-figure",
+      "description": "Framed real photograph at a fixed ratio with a Slate caption; paired two-up on inner pages.",
+      "html": "<figure class=\"ds-photo-fig\"><div class=\"ds-photo-fig__img\"></div><figcaption>Carding, Indonesia unit</figcaption></figure>",
+      "css": ".ds-photo-fig { margin: 0; width: 320px; font-family: 'Noto Sans', Arial, sans-serif; } .ds-photo-fig__img { aspect-ratio: 3 / 2; border-radius: 2px; background: #DDDAD3; } .ds-photo-fig figcaption { margin-top: 8px; font-size: 14px; line-height: 22px; color: #5C6670; }"
     }
   ],
   "narrative": {
     "northStar": "One fibre, spun as you read",
-    "overview": "The site is a single journey in four real steps: Field, Mill, Yarn, Fabric. The page alternates Ink bands with white type and white or warm-grey sections, so the reader moves through grounds the way the fibre moves through the mill. Large photography from the mill sits under a flat Ink scrim; type is Noto Sans Display Light at very large sizes, and the chapter numerals are the only ornament because the sequence is true.\n\nThe one moving thing is the thread down the left edge of the home page: loose grey cotton at the top, drawn parallel through the Mill chapter, spun into a tight Veola teal yarn by the Yarn chapter. Everything else is still. Density is low and editorial: wide chapter padding, short measure, one idea per band.\n\nBrand rules are fixed by the client and are part of this system: only the listed colour tokens, Noto Sans Display plus Noto Sans, sentence case, 2px corners, underlined links, and Veola teal never as text or behind text.",
+    "overview": "The site is a single journey in four real steps: Field, Mill, Yarn, Fabric. The page alternates Ink bands with white type and white or warm-grey sections, so the reader moves through grounds the way the fibre moves through the mill. It opens on a muted film of the cotton harvest cut from Indorama Kokand Textile's own film, and every photograph after it is real Indorama footage or photography: harvest stills in Field, one photograph per stage in Mill, cones in Yarn, each unit's own pictures on its page. Type is Noto Sans Display Light at very large sizes, and the chapter numerals are the only ornament because the sequence is true.\n\nThe one scroll-linked thing is the thread down the left edge of the home page: loose grey cotton at the top, drawn parallel through the Mill chapter, spun into a tight Veola teal yarn by the Yarn chapter. The hero film is the only other motion; it loops in place, carries a pause control, and gives way to its own first frame for reduced motion and Save-Data. Everything else is still. Density is low and editorial: wide chapter padding, short measure, one idea per band.\n\nBrand rules are fixed by the client and are part of this system: only the listed colour tokens, Noto Sans Display plus Noto Sans, sentence case, 2px corners, underlined links, and Veola teal never as text or behind text.",
     "keyCharacteristics": [
       "Ink and white bands alternating; Deep Teal reserved for the enquiry band and interactive fills.",
       "Display Light at 64 to 144px; numerals in violet on white and lavender on Ink.",
       "A scroll-linked thread is the single signature motion; reduced motion draws it complete.",
+      "A muted, pausable harvest film in the hero, under Ink-only scrims sized to the type.",
+      "Real Indorama photography only, from a single registry, with provenance stated where it is shown.",
       "Fabric shown as CSS-drawn, pinked-edge swatches rather than stock photos.",
       "Flat surfaces, hairline rules, 2px corners, no shadows."
     ],
@@ -398,8 +474,8 @@
         "section": "typography"
       },
       {
-        "name": "The Flat Scrim Rule",
-        "body": "Photography darkens with one flat Ink layer, never a gradient.",
+        "name": "The Scrim Follows the Type Rule",
+        "body": "Photography and film darken only with Ink, and only as much as the type over them needs; every scrim step is checked against the brightest frame, and the image stays clear where there is no type.",
         "section": "elevation"
       }
     ],
@@ -409,13 +485,17 @@
       "Do number only what is a real sequence: the four chapters and the mill stages.",
       "Do keep every claim checkable and render missing data as the Slate placeholder.",
       "Do keep the thread the only scroll-linked motion, and draw it complete under reduced motion.",
+      "Do give any looping film a pause control, load it after the still, and skip it for reduced motion and Save-Data.",
+      "Do darken photographs and film only with Ink, checked against the brightest frame (lead at least 4.5:1, large headline at least 3:1).",
+      "Do use only real Indorama photography from the registry, and state its source where a group of photographs is shown.",
       "Do use the white logos on Ink, Deep Teal and photographs."
     ],
     "donts": [
       "Don't use Veola teal as text or as a ground behind text.",
-      "Don't add shadows, gradients over photographs, or radii other than 2px.",
+      "Don't add shadows, coloured or decorative gradients, or radii other than 2px.",
       "Don't use uppercase, tracked labels, or a small line above a heading.",
-      "Don't add arrows or glyph icons to links or buttons.",
+      "Don't add arrows or glyph icons to text links or buttons; icon-only controls (film pause, lightbox close) use inline SVG in currentColor with an accessible label.",
+      "Don't use stock, posed or generated images, or film frames with burned-in subtitles or on-screen figures.",
       "Don't add scroll-fade or other scroll effects beyond the thread.",
       "Don't use violet as text below 24px."
     ]

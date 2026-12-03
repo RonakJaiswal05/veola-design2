@@ -13,6 +13,7 @@ import {
   photos,
   processStages,
   site,
+  stagePhotos,
   swatches,
   yarns,
 } from "@/content/data";
@@ -96,17 +97,41 @@ export default function Home() {
             </div>
             <figure className="chapter-photo">
               <Image
-                src={photos.cottonBales.src}
-                alt={photos.cottonBales.alt}
-                width={photos.cottonBales.width}
-                height={photos.cottonBales.height}
+                src={photos.fieldCotton.src}
+                alt={photos.fieldCotton.alt}
+                width={photos.fieldCotton.width}
+                height={photos.fieldCotton.height}
                 sizes="(min-width: 1200px) 680px, (min-width: 900px) 56vw, 100vw"
               />
               <figcaption>
-                <span className="chapter-photo__stage">1. Bale</span> Cotton of documented origin
+                <span className="chapter-photo__stage">Cotton at harvest.</span> The fibre’s
+                journey starts in the field.
               </figcaption>
             </figure>
           </div>
+          <ul className="field-strip" aria-label="From the field">
+            {[
+              { p: photos.fieldAerial, c: "Picking, seen from the air" },
+              { p: photos.fieldBale, c: "A round bale leaves the picker" },
+              { p: photos.fieldBalesDusk, c: "Bales waiting at dusk" },
+            ].map(({ p, c }) => (
+              <li key={p.src}>
+                <figure>
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    width={p.width}
+                    height={p.height}
+                    sizes="(min-width: 1200px) 384px, (min-width: 768px) 31vw, 100vw"
+                  />
+                  <figcaption>{c}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="t-small t-slate mt-16">
+            Harvest photographs from Indorama Kokand Textile’s film, Uzbekistan.
+          </p>
         </div>
       </section>
 
@@ -124,18 +149,32 @@ export default function Home() {
             ultrasonically, in the blowroom, before carding.
           </p>
           <ol className="stages" aria-label="From blowroom to cone">
-            {millStages.map((s) => (
-              <li key={s.n} className="stage">
-                <span className="stage__n" aria-hidden="true">
-                  {s.n}
-                </span>
-                <h3 className="stage__name">
-                  <span className="sr-only">Stage {s.n}: </span>
-                  {s.name}
-                </h3>
-                <p className="stage__text">{s.controls}</p>
-              </li>
-            ))}
+            {millStages.map((s) => {
+              const p = stagePhotos[s.n];
+              return (
+                <li key={s.n} className="stage">
+                  <div className="stage__photo">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      width={p.width}
+                      height={p.height}
+                      sizes="(min-width: 1200px) 224px, (min-width: 1024px) 19vw, 40vw"
+                    />
+                  </div>
+                  <div className="stage__body">
+                    <span className="stage__n" aria-hidden="true">
+                      {s.n}
+                    </span>
+                    <h3 className="stage__name">
+                      <span className="sr-only">Stage {s.n}: </span>
+                      {s.name}
+                    </h3>
+                    <p className="stage__text">{s.controls}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
           <div className="compact-note">
             <p>
@@ -151,10 +190,10 @@ export default function Home() {
 
         <figure className="band-photo">
           <Image
-            src={photos.ringFrames.src}
-            alt={photos.ringFrames.alt}
-            width={photos.ringFrames.width}
-            height={photos.ringFrames.height}
+            src={photos.millAisle.src}
+            alt={photos.millAisle.alt}
+            width={photos.millAisle.width}
+            height={photos.millAisle.height}
             sizes="100vw"
           />
         </figure>
@@ -186,6 +225,15 @@ export default function Home() {
         <div className="wrap">
           <ChapterTitle n={3} name="Yarn" id="yarn-title" />
           <p className="chapter-lead">Combed compact cotton, spun for knitting and weaving.</p>
+          <figure className="yarn-photo">
+            <Image
+              src={photos.conesStack.src}
+              alt={photos.conesStack.alt}
+              width={photos.conesStack.width}
+              height={photos.conesStack.height}
+              sizes="(min-width: 1200px) 1200px, 100vw"
+            />
+          </figure>
           <ul className="yarn-pair">
             {yarns.map((y) => (
               <li key={y.slug} className="yarn-pair__item">

@@ -125,6 +125,16 @@ components:
   page-band:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
+  photo-to-come:
+    backgroundColor: "{colors.warm-grey-30}"
+    textColor: "{colors.slate}"
+    typography: "{typography.small}"
+    rounded: "{rounded.base}"
+    padding: "20px"
+  hero-film-toggle:
+    textColor: "{colors.white}"
+    rounded: "{rounded.base}"
+    size: "44px"
   enquiry-band:
     backgroundColor: "{colors.veola-teal-deep}"
     textColor: "{colors.white}"
@@ -136,9 +146,9 @@ components:
 
 **Creative North Star: "One fibre, spun as you read"**
 
-The site is a single journey in four real steps: Field, Mill, Yarn, Fabric. The page alternates Ink bands with white type and white or warm-grey sections, so the reader moves through grounds the way the fibre moves through the mill. Large photography from the mill sits under a flat Ink scrim; type is Noto Sans Display Light at very large sizes, and the chapter numerals are the only ornament because the sequence is true.
+The site is a single journey in four real steps: Field, Mill, Yarn, Fabric. The page alternates Ink bands with white type and white or warm-grey sections, so the reader moves through grounds the way the fibre moves through the mill. It opens on a muted film of the cotton harvest cut from Indorama Kokand Textile's own film, and every photograph after it is real Indorama footage or photography: harvest stills in Field, one photograph per stage in Mill, cones in Yarn, each unit's own pictures on its page. Type is Noto Sans Display Light at very large sizes, and the chapter numerals are the only ornament because the sequence is true.
 
-The one moving thing is the thread down the left edge of the home page: loose grey cotton at the top, drawn parallel through the Mill chapter, spun into a tight Veola teal yarn by the Yarn chapter. Everything else is still. Density is low and editorial: wide chapter padding, short measure, one idea per band.
+The one scroll-linked thing is the thread down the left edge of the home page: loose grey cotton at the top, drawn parallel through the Mill chapter, spun into a tight Veola teal yarn by the Yarn chapter. The hero film is the only other motion; it loops in place, carries a pause control, and gives way to its own first frame for reduced motion and Save-Data. Everything else is still. Density is low and editorial: wide chapter padding, short measure, one idea per band.
 
 Brand rules are fixed by the client and are part of this system: only the listed colour tokens, Noto Sans Display plus Noto Sans, sentence case, 2px corners, underlined links, and Veola teal never as text or behind text.
 
@@ -146,6 +156,8 @@ Brand rules are fixed by the client and are part of this system: only the listed
 - Ink and white bands alternating; Deep Teal reserved for the enquiry band and interactive fills.
 - Display Light at 64 to 144px; numerals in violet on white and lavender on Ink.
 - A scroll-linked thread is the single signature motion; reduced motion draws it complete.
+- A muted, pausable harvest film in the hero, under Ink-only scrims sized to the type.
+- Real Indorama photography only, from a single registry, with provenance stated where it is shown.
 - Fabric shown as CSS-drawn, pinked-edge swatches rather than stock photos.
 - Flat surfaces, hairline rules, 2px corners, no shadows.
 
@@ -197,22 +209,32 @@ A restrained Ink-and-white palette, with Deep Teal for action, violet and lavend
 
 ## Layout
 
-Content wrap is 1200px with 20 / 32px gutters (below / above 768px). Spacing steps in 8px multiples; sections pad 64px (96px at 1200px), home chapters 72px (128px at 1200px). Breakpoints used: 768, 900 and 1200px.
+Content wrap is 1200px with 20 / 32px gutters (below / above 768px). Spacing steps in 8px multiples; sections pad 64px (96px at 1200px), home chapters 72px (128px at 1200px). Breakpoints used: 600, 768, 900, 1024, 1200 and 1280px (plus 1360px for the thread).
 
-On the home page a `.journey` wrapper reserves a left lane for the thread (36px wide on mobile, 64px from 768px) and pushes content right by 20 / 44px; from 1360px the thread moves into the margin outside the wrap and content takes the full width. Chapters split text and photo 5fr / 7fr from 900px. Inner pages open with an Ink page band (breadcrumb, optional chapter mark, Display H1, intro at 58ch).
+On the home page a `.journey` wrapper reserves a left lane for the thread (36px wide on mobile, 64px from 768px) and pushes content right by 20 / 44px; from 1360px the thread moves into the margin outside the wrap and content takes the full width. The hero fills the viewport below the header (at least 600px, at most 900px) with its type anchored to the bottom over a four-chapter index bar. Chapters split text and photo 5fr / 7fr from 900px. Inner pages open with an Ink page band (breadcrumb, optional chapter mark, Display H1, intro at 58ch), which may close on a full-bleed photograph (220 to 520px tall, fluid at 34vw).
+
+Photography follows a few fixed placements:
+- **Field strip:** three harvest stills under the chapter photo, three columns at 3:2 from 768px; on mobile the first runs full width at 16:9 and the other two pair below. A single credit line in Slate small closes the strip.
+- **Mill stage strip:** on mobile each stage is a row, photo (4:5, 3:2 from 600px) beside numeral, name and text, separated by hairlines; from 1024px the five stages become five columns, each a 4:5 photo over a hairline and its text.
+- **Mill band photo:** after the stages a full-bleed mill aisle runs edge to edge, 260 to 600px tall (40vw).
+- **Yarn photo:** one wide cones photograph, 4:3 on mobile, 21:9 from 768px.
+- **Photo pairs:** inner pages set captioned photographs two-up from 768px, stacked below.
+- **Unit gallery:** a 3:2 lead photograph across the top, two smaller below with a "+ Gallery" tile, then a provenance line in Slate small.
 
 The unit strip is three columns from 768px; below it becomes a horizontal, snap-scrolling row with each unit at 82% width so the next one shows.
 
 ## Elevation & Depth
 
-Flat. There are no box shadows. Depth comes from ground changes (Ink, white, warm grey, Deep Teal), photography under a flat Ink scrim at 64% opacity, and hairline rules (1px warm grey on light, white at 16 to 24% on dark). The only lift is a 4px rise of a fabric swatch on hover, for pointer devices that allow motion.
+Flat. There are no box shadows. Depth comes from ground changes (Ink, white, warm grey, Deep Teal), photography and film under Ink scrims, and hairline rules (1px warm grey on light, white at 16 to 24% on dark). The only lift is a 4px rise of a fabric swatch on hover, for pointer devices that allow motion.
+
+Scrims are Ink and nothing else. The home hero uses a top-to-bottom Ink gradient on mobile (38% to 90%); from 900px a left-to-right Ink fade layered over a bottom Ink fade; from 1280px a lighter variant where the type ends by 55% of the width, so the scrim holds the left and the chapter bar and the right half of the film plays nearly clear. Each step was checked against a pure-white frame: the lead keeps at least 4.5:1 and the headline at least 3:1. Unit heroes use a flat Ink layer at 40% with an Ink fade to 60% at the bottom. Photos in frames sit on a quiet ground while loading (warm grey on light, white at 6% on Ink).
 
 ### Named Rules
-**The Flat Scrim Rule.** Photography darkens with one flat Ink layer, never a gradient.
+**The Scrim Follows the Type Rule.** Photography and film darken only with Ink, and only as much as the type over them needs; every scrim step is checked against the brightest frame, and the image stays clear where there is no type.
 
 ## Shapes
 
-One radius, 2px, on buttons, inputs, chips, tags, photos and placeholder bars. Rules are straight hairlines; the yarn pair uses a 2px Ink top rule. Fabric swatches are square with pinked (zigzag) top and bottom edges, cut by a CSS mask, like a cut sample.
+One radius, 2px, on buttons, inputs, chips, tags, framed photos, the hero film toggle, the photo-to-come tile and placeholder bars. Full-bleed photographs (hero, mill band photo, page-band photo, unit hero) run square to the viewport edge. Rules are straight hairlines; the yarn pair uses a 2px Ink top rule. Fabric swatches are square with pinked (zigzag) top and bottom edges, cut by a CSS mask, like a cut sample.
 
 ## Components
 
@@ -254,8 +276,31 @@ An SVG generated in code, 64 units wide, with eleven loose grey strands and stra
 ### Fabric swatches
 Square, pinked-edge samples drawn with CSS backgrounds: single jersey (white stitches on Ink), rib (Teal Tint), interlock (lavender), poplin (white with a violet pinstripe), chambray (Deep Teal with slub), oxford (white with lavender basket). Each sits in a card with an underlined Display name and links to its yarn.
 
+### Hero film
+The home hero is a full-bleed still, the film's first frame (a cotton picker in an open field), loaded as the priority image. After hydration a muted, looping, inline film loads over it (1280x720 landscape; a 540x960 portrait cut for phones in portrait below 768px) and fades in over 700ms once it is actually playing. It never loads for reduced motion or Save-Data, and is hidden by CSS under reduced motion. A 44px square toggle sits top right (16px inset, 24 / 32px from 768px): white 1px border at 45%, Ink at 45% behind, inline SVG pause or play in currentColor, labelled "Pause / Play the background film"; hover deepens to Ink at 75%. The film itself is hidden from assistive technology. The film is optional data: with no film the still stands alone.
+
+### Photography
+All photographs come from one typed registry in the content file, each with its intrinsic size and a literal alt that says only what is in the picture. Provenance:
+- **Indonesia** (PT Indo-Rama Synthetics, Purwakarta): the client's "JPEG Edited" mill set and the 2023 drone set.
+- **Uzbekistan** (Indorama Kokand Textile): stills taken from IKT's own film, which also supplies the Field chapter's harvest footage and the hero film. Frames were chosen to avoid burned-in subtitles and on-screen figures.
+- **Turkey:** none supplied; the unit shows the photo-to-come tile.
+- **Excluded:** the certificate-wall photograph, because the certificate names on it are unconfirmed.
+Where photographs from one source are grouped, a single provenance line in Slate small states the source (Field strip, each unit gallery).
+
+### Photo figure and photo pair
+A framed photograph (2px radius, warm-grey ground while loading) cropped to a fixed ratio (3:2, 16:9, 4:5 or 21:9) with a Slate 14px caption below. Inner pages pair two side by side from 768px.
+
+### Page band photo
+The Ink page band can close on a full-bleed photograph directly under the intro, square-edged, 220 to 520px tall; the band's bottom padding moves above the photo.
+
+### Photo to come
+Where a unit has no photographs: a 4:3 tile on Warm Grey 30 with the weave pattern at 35%, the words "Photographs of this unit to be supplied by Indorama" in Slate 14px at the bottom left. On Ink it becomes white at 6% with the white weave at 8%. A unit hero without a photograph is plain Ink with the white weave at 7%.
+
 ### Unit strip
-Photo (4:3, 2px radius), country in Display 30px, city and entity in Slate, a short definition list, and links. Columns on desktop, sideways snap scroll on mobile.
+Each unit's own photo (4:3, 2px radius), or the photo-to-come tile; country in Display 30px, city and entity in Slate, a short definition list, and links. Columns on desktop, sideways snap scroll on mobile.
+
+### Unit gallery
+A 3:2 lead photograph across the full width, two smaller photographs and a "+ Gallery" tile below; every photograph opens in a native dialog lightbox with Previous / Next text buttons and arrow keys. The unit's provenance line follows the grid.
 
 ### Enquiry band
 The one Deep Teal section: the weave pattern at 26% opacity, white headline, inverse button, white flower symbol.
@@ -268,12 +313,16 @@ The one Deep Teal section: the weave pattern at 26% opacity, white headline, inv
 - **Do** number only what is a real sequence: the four chapters and the mill stages.
 - **Do** keep every claim checkable and render missing data as the Slate placeholder.
 - **Do** keep the thread the only scroll-linked motion, and draw it complete under reduced motion.
+- **Do** give any looping film a pause control, load it after the still, and skip it for reduced motion and Save-Data.
+- **Do** darken photographs and film only with Ink, checked against the brightest frame (lead at least 4.5:1, large headline at least 3:1).
+- **Do** use only real Indorama photography from the registry, and state its source where a group of photographs is shown.
 - **Do** use the white logos on Ink, Deep Teal and photographs.
 
 ### Don't:
 - **Don't** use Veola teal as text or as a ground behind text.
-- **Don't** add shadows, gradients over photographs, or radii other than 2px.
+- **Don't** add shadows, coloured or decorative gradients, or radii other than 2px.
 - **Don't** use uppercase, tracked labels, or a small line above a heading.
-- **Don't** add arrows or glyph icons to links or buttons.
+- **Don't** add arrows or glyph icons to text links or buttons; icon-only controls (film pause, lightbox close) use inline SVG in currentColor with an accessible label.
+- **Don't** use stock, posed or generated images, or film frames with burned-in subtitles or on-screen figures.
 - **Don't** add scroll-fade or other scroll effects beyond the thread.
 - **Don't** use violet as text below 24px.

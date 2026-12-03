@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Strand from "@/components/Strand";
 import { CompactDiagram, RingDiagram } from "@/components/SpinningDiagram";
-import { EnquiryBand, PageHead, Tbc } from "@/components/ui";
-import { benefits } from "@/content/data";
+import { EnquiryBand, PageHead, PhotoFigure, Tbc } from "@/components/ui";
+import { benefits, photos } from "@/content/data";
 
 export const metadata: Metadata = {
   title: "Why compact yarn runs better",
@@ -19,6 +19,7 @@ export default function WhyVeolaPage() {
         chapter={{ n: 3, name: "Yarn" }}
         title="Why compact yarn runs better"
         intro="In conventional ring spinning, the edge fibres escape the twist and stick out of the yarn. Compact spinning condenses the fibres before they are twisted, so they are bound into the core."
+        photo={photos.draftingArms}
       />
 
       <section className="section section--rule" aria-labelledby="compare-title" style={{ paddingTop: 48 }}>
@@ -76,6 +77,18 @@ export default function WhyVeolaPage() {
               </span>
               <CompactDiagram />
             </figure>
+          </div>
+          <div className="photo-pair mt-48">
+            <PhotoFigure
+              photo={photos.spindlesClose}
+              caption="Yarn running down to the spindles, Indonesia unit"
+              sizes="(min-width: 1200px) 588px, (min-width: 768px) 48vw, 100vw"
+            />
+            <PhotoFigure
+              photo={photos.ringFramesFront}
+              caption="Bobbins across a ring frame, Indonesia unit"
+              sizes="(min-width: 1200px) 588px, (min-width: 768px) 48vw, 100vw"
+            />
           </div>
         </div>
       </section>

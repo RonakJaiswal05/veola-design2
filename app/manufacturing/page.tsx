@@ -3,6 +3,7 @@ import Link from "next/link";
 import ProcessLine from "@/components/ProcessLine";
 import UnitStrip from "@/components/UnitStrip";
 import { EnquiryBand, PageHead } from "@/components/ui";
+import { photos } from "@/content/data";
 
 export const metadata: Metadata = {
   title: "Manufacturing",
@@ -18,6 +19,7 @@ export default function ManufacturingPage() {
         chapter={{ n: 2, name: "Mill" }}
         title="Three units, one standard"
         intro="Veola and Indorama spun yarns are made in Indonesia, Uzbekistan and Turkey, under one quality system."
+        photo={photos.ringFramesRow}
       />
 
       <section className="section" aria-labelledby="units-west-east">

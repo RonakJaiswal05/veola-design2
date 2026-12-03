@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { units } from "@/content/data";
-import { Value } from "@/components/ui";
+import { PhotoToCome, Value } from "@/components/ui";
 
 /**
  * The three units, west to east. Three columns on desktop; a horizontal,
@@ -14,13 +14,17 @@ export default function UnitStrip({ detail = false, headingLevel = 3 }: { detail
       {units.map((u) => (
         <li key={u.slug} className="unit-strip__item">
           <div className="unit-strip__photo">
-            <Image
-              src={u.photo.src}
-              alt={u.photo.alt}
-              width={u.photo.width}
-              height={u.photo.height}
-              sizes="(min-width: 1200px) 384px, (min-width: 768px) 31vw, 82vw"
-            />
+            {u.photo ? (
+              <Image
+                src={u.photo.src}
+                alt={u.photo.alt}
+                width={u.photo.width}
+                height={u.photo.height}
+                sizes="(min-width: 1200px) 384px, (min-width: 768px) 31vw, 82vw"
+              />
+            ) : (
+              <PhotoToCome />
+            )}
           </div>
           <H className="unit-strip__country">{u.country}</H>
           <p className="unit-strip__city">{u.city}</p>
