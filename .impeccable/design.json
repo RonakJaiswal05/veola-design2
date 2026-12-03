@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Veola, Concept B \"Field to Fabric\"",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1F2A44",
+        "tonalRamp": [
+          "#0E1422",
+          "#1F2A44",
+          "#38435E",
+          "#545E77",
+          "#737C92",
+          "#969DAF",
+          "#BCC1CD",
+          "#E3E6EC"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#474747",
+          "#6B6B6B",
+          "#919191",
+          "#B5B5B5",
+          "#D6D6D6",
+          "#EFEFEF",
+          "#FFFFFF"
+        ]
+      },
+      "warm-grey-30": {
+        "role": "neutral",
+        "displayName": "Warm Grey 30",
+        "canonical": "#F5F4F2",
+        "tonalRamp": [
+          "#2A2825",
+          "#4A4743",
+          "#6C6964",
+          "#908C86",
+          "#B4B0A9",
+          "#D3D0C9",
+          "#EAE8E4",
+          "#F5F4F2"
+        ]
+      },
+      "warm-grey": {
+        "role": "neutral",
+        "displayName": "Warm Grey",
+        "canonical": "#DDDAD3",
+        "tonalRamp": [
+          "#2A2825",
+          "#4A4743",
+          "#6C6964",
+          "#908C86",
+          "#B4B0A9",
+          "#DDDAD3",
+          "#EAE8E4",
+          "#F5F4F2"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#5C6670",
+        "tonalRamp": [
+          "#1B1F23",
+          "#333A41",
+          "#4A535B",
+          "#5C6670",
+          "#7E8790",
+          "#A3AAB1",
+          "#C8CDD2",
+          "#ECEEF0"
+        ]
+      },
+      "veola-teal-deep": {
+        "role": "primary",
+        "displayName": "Deep Veola Teal",
+        "canonical": "#0B6E6C",
+        "tonalRamp": [
+          "#032A29",
+          "#064544",
+          "#095A58",
+          "#0B6E6C",
+          "#3C8F8D",
+          "#76B4B3",
+          "#B4D8D7",
+          "#E8F6F6"
+        ]
+      },
+      "veola-teal-hover": {
+        "role": "primary",
+        "displayName": "Deep Teal Hover",
+        "canonical": "#095A58",
+        "tonalRamp": [
+          "#032A29",
+          "#064544",
+          "#095A58",
+          "#0B6E6C",
+          "#3C8F8D",
+          "#76B4B3",
+          "#B4D8D7",
+          "#E8F6F6"
+        ]
+      },
+      "veola-teal-tint": {
+        "role": "primary",
+        "displayName": "Teal Tint",
+        "canonical": "#E8F6F6",
+        "tonalRamp": [
+          "#032A29",
+          "#064544",
+          "#095A58",
+          "#0B6E6C",
+          "#3C8F8D",
+          "#76B4B3",
+          "#B4D8D7",
+          "#E8F6F6"
+        ]
+      },
+      "veola-teal": {
+        "role": "primary",
+        "displayName": "Veola Teal (graphics only)",
+        "canonical": "#14A8A6",
+        "tonalRamp": [
+          "#05302F",
+          "#0A5251",
+          "#0F7A78",
+          "#14A8A6",
+          "#4DBFBD",
+          "#84D4D3",
+          "#BAE8E7",
+          "#E8F6F6"
+        ]
+      },
+      "veola-violet": {
+        "role": "secondary",
+        "displayName": "Viola Violet",
+        "canonical": "#7171B2",
+        "tonalRamp": [
+          "#1E1E3A",
+          "#35355F",
+          "#4F4F87",
+          "#7171B2",
+          "#8E8EC3",
+          "#AAAAD5",
+          "#CACAE4",
+          "#E6E6F2"
+        ]
+      },
+      "veola-lavender": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "canonical": "#AAAAD5",
+        "tonalRamp": [
+          "#1E1E3A",
+          "#35355F",
+          "#4F4F87",
+          "#7171B2",
+          "#8E8EC3",
+          "#AAAAD5",
+          "#CACAE4",
+          "#E6E6F2"
+        ]
+      },
+      "veola-lavender-tint": {
+        "role": "secondary",
+        "displayName": "Lavender Tint",
+        "canonical": "#E6E6F2",
+        "tonalRamp": [
+          "#1E1E3A",
+          "#35355F",
+          "#4F4F87",
+          "#7171B2",
+          "#8E8EC3",
+          "#AAAAD5",
+          "#CACAE4",
+          "#E6E6F2"
+        ]
+      },
+      "veola-cream-tint": {
+        "role": "neutral",
+        "displayName": "Cream Tint",
+        "canonical": "#FFF7E8",
+        "tonalRamp": [
+          "#33291A",
+          "#574730",
+          "#7D6948",
+          "#A38C66",
+          "#C5AF88",
+          "#E0CFAE",
+          "#F2E6CF",
+          "#FFF7E8"
+        ]
+      },
+      "indorama-blue": {
+        "role": "tertiary",
+        "displayName": "Indorama Blue (Indorama links only)",
+        "canonical": "#263A7F",
+        "tonalRamp": [
+          "#0D1430",
+          "#1A2858",
+          "#263A7F",
+          "#4558A0",
+          "#6C7CBA",
+          "#97A3D1",
+          "#C3CBE6",
+          "#E9ECF6"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Error",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#3D0D0A",
+          "#6A1712",
+          "#8F1F18",
+          "#B3261E",
+          "#CC5A53",
+          "#E08D88",
+          "#F0BFBC",
+          "#FBEAE9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "chapter": {
+        "displayName": "Chapter",
+        "purpose": "The four home chapter titles (Field, Mill, Yarn, Fabric); 68 / 112 / 144px with a violet or lavender numeral at max(24px, 0.3em)."
+      },
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Home H1 only; 44 / 64 / 84px."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Inner-page H1 in the Ink page band; 38 / 52 / 64px."
+      },
+      "chapter-lead": {
+        "displayName": "Chapter lead",
+        "purpose": "One-sentence claim under each chapter title; 26 / 34px Light."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads; 30 / 36 / 40px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection heads; 24 / 28px Medium."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; 16 / 17px, measure 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small sentence-case headings for spec and side panels, Deep Teal; 14 / 15px 600."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions, tags, 'To be confirmed by Indorama' placeholders."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Swatch hover lift (300ms, translateY -4px), pointer and no-preference motion only."
+      },
+      {
+        "name": "state-fast",
+        "value": "150ms ease",
+        "purpose": "Colour and border transitions on links, buttons, chips, inputs."
+      },
+      {
+        "name": "thread-scroll",
+        "value": "--drawn clip, one update per animation frame, reading line at 62% of viewport height",
+        "purpose": "The only scroll-linked effect; reduced motion sets --drawn to 100%."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "split",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1200px"
+      },
+      {
+        "name": "thread-margin",
+        "value": "1360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on light grounds.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Send an enquiry</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 1.5px solid transparent; border-radius: 2px; font-family: 'Noto Sans', Arial, sans-serif; font-weight: 600; font-size: 16px; line-height: 24px; text-decoration: none; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-btn:focus-visible { outline: 2px solid #0B6E6C; outline-offset: 2px; } .ds-btn-primary { background: #0B6E6C; color: #FFFFFF; } .ds-btn-primary:hover { background: #095A58; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second action on light grounds.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Explore the yarns</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border: 1.5px solid #0B6E6C; border-radius: 2px; background: #FFFFFF; color: #0B6E6C; font-family: 'Noto Sans', Arial, sans-serif; font-weight: 600; font-size: 16px; line-height: 24px; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-secondary:hover { background: #E8F6F6; color: #095A58; } .ds-btn-secondary:focus-visible { outline: 2px solid #0B6E6C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Inverse and outline-light buttons on Ink",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Action pair on Ink, photo and Deep Teal grounds.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn-inverse\" href=\"#\">Send an enquiry</a> <a class=\"ds-btn-outline\" href=\"#\">Explore the yarns</a></div>",
+      "css": ".ds-dark { background: #1F2A44; padding: 24px; display: flex; gap: 16px; flex-wrap: wrap; } .ds-btn-inverse, .ds-btn-outline { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border: 1.5px solid transparent; border-radius: 2px; font-family: 'Noto Sans', Arial, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-inverse { background: #FFFFFF; color: #0B6E6C; } .ds-btn-inverse:hover { background: #E8F6F6; color: #095A58; } .ds-btn-outline { background: transparent; color: #FFFFFF; border-color: rgb(255 255 255 / 0.85); } .ds-btn-outline:hover { background: rgb(255 255 255 / 0.1); border-color: #FFFFFF; } .ds-dark a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Toggle filters on the yarns and resources lists.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Knitting</button> <button class=\"ds-chip\" aria-pressed=\"false\">Weaving</button>",
+      "css": ".ds-chip { min-height: 44px; padding: 8px 16px; border: 1px solid #DDDAD3; border-radius: 2px; background: #FFFFFF; color: #1F2A44; font-family: 'Noto Sans', Arial, sans-serif; font-size: 15px; line-height: 24px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-chip:hover { border-color: #0B6E6C; } .ds-chip[aria-pressed=\"true\"] { background: #0B6E6C; border-color: #0B6E6C; color: #FFFFFF; } .ds-chip:focus-visible { outline: 2px solid #0B6E6C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Enquiry form field with label.",
+      "html": "<label class=\"ds-field\"><span>Business email</span><input class=\"ds-input\" type=\"email\" /></label>",
+      "css": ".ds-field { display: block; font-family: 'Noto Sans', Arial, sans-serif; color: #1F2A44; } .ds-field span { display: block; margin-bottom: 6px; font-size: 15px; line-height: 20px; font-weight: 600; } .ds-input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #5C6670; border-radius: 2px; background: #FFFFFF; font-size: 16px; line-height: 24px; color: #1F2A44; transition: border-color 150ms ease; } .ds-input:hover { border-color: #1F2A44; } .ds-input:focus-visible { outline: 2px solid #0B6E6C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "page-band",
+      "description": "Sticky Ink header, white logo, white links.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-logo\">veola</span><nav><a href=\"#\" aria-current=\"page\">Yarns</a><a href=\"#\">Why Veola</a><a href=\"#\">Manufacturing</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 32px; background: #1F2A44; border-bottom: 1px solid rgb(255 255 255 / 0.1); font-family: 'Noto Sans', Arial, sans-serif; } .ds-logo { color: #FFFFFF; font-size: 22px; } .ds-header nav { display: flex; gap: 24px; } .ds-header a { color: rgb(255 255 255 / 0.88); text-decoration: none; font-size: 16px; } .ds-header a:hover, .ds-header a[aria-current=\"page\"] { color: #FFFFFF; } .ds-header a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chapter title",
+      "kind": "custom",
+      "refersTo": "chapter",
+      "description": "Numbered home chapter heading; violet numeral on white, lavender on Ink.",
+      "html": "<h2 class=\"ds-chapter\"><span class=\"ds-chapter__n\">2</span>Mill</h2>",
+      "css": ".ds-chapter { display: flex; align-items: flex-start; gap: 16px; margin: 0; font-family: 'Noto Sans Display', 'Noto Sans', Arial, sans-serif; font-weight: 300; font-size: 112px; line-height: 1; letter-spacing: -0.03em; color: #1F2A44; } .ds-chapter__n { margin-top: 0.12em; font-weight: 400; font-size: max(24px, 0.3em); line-height: 1; letter-spacing: 0; color: #7171B2; }"
+    },
+    {
+      "name": "Fabric swatch",
+      "kind": "custom",
+      "refersTo": "fabric-swatch",
+      "description": "CSS-drawn, pinked-edge fabric sample (chambray shown) with its underlined name.",
+      "html": "<a class=\"ds-swatch-card\" href=\"#\"><span class=\"ds-swatch\"></span><span class=\"ds-swatch-name\">Chambray</span></a>",
+      "css": ".ds-swatch-card { display: block; width: 200px; text-decoration: none; color: #0B6E6C; } .ds-swatch { --z: 5px; display: block; aspect-ratio: 1 / 1; background-color: #0B6E6C; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M2 0h2v2H2zM0 2h2v2H0z' fill='%23ffffff' fill-opacity='.5'/%3E%3C/svg%3E\"); background-size: 4px 4px; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-swatch-card:hover .ds-swatch { transform: translateY(-4px); } .ds-swatch-name { display: inline-block; margin-top: 12px; font-family: 'Noto Sans Display', 'Noto Sans', Arial, sans-serif; font-size: 22px; line-height: 30px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .ds-swatch-card:focus-visible { outline: 2px solid #0B6E6C; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One fibre, spun as you read",
+    "overview": "The site is a single journey in four real steps: Field, Mill, Yarn, Fabric. The page alternates Ink bands with white type and white or warm-grey sections, so the reader moves through grounds the way the fibre moves through the mill. Large photography from the mill sits under a flat Ink scrim; type is Noto Sans Display Light at very large sizes, and the chapter numerals are the only ornament because the sequence is true.\n\nThe one moving thing is the thread down the left edge of the home page: loose grey cotton at the top, drawn parallel through the Mill chapter, spun into a tight Veola teal yarn by the Yarn chapter. Everything else is still. Density is low and editorial: wide chapter padding, short measure, one idea per band.\n\nBrand rules are fixed by the client and are part of this system: only the listed colour tokens, Noto Sans Display plus Noto Sans, sentence case, 2px corners, underlined links, and Veola teal never as text or behind text.",
+    "keyCharacteristics": [
+      "Ink and white bands alternating; Deep Teal reserved for the enquiry band and interactive fills.",
+      "Display Light at 64 to 144px; numerals in violet on white and lavender on Ink.",
+      "A scroll-linked thread is the single signature motion; reduced motion draws it complete.",
+      "Fabric shown as CSS-drawn, pinked-edge swatches rather than stock photos.",
+      "Flat surfaces, hairline rules, 2px corners, no shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Teal Is Thread Rule",
+        "body": "Veola teal appears as line, fibre and graphic. Anything a reader must read sits on Ink, white or Deep Teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Deep Teal Band Rule",
+        "body": "Dark bands are Ink. Deep Teal as a full-width ground is the enquiry band only, so the call to action is the one coloured stop on the journey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Is Loud Rule",
+        "body": "Scale carries emphasis, not weight. The largest type is the lightest (300); weight 500 is for titles of 28px and below.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Scrim Rule",
+        "body": "Photography darkens with one flat Ink layer, never a gradient.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate Ink bands with white or warm-grey sections; keep Deep Teal grounds for the enquiry band.",
+      "Do set the largest type in Noto Sans Display Light (300) and let size, not weight, carry emphasis.",
+      "Do number only what is a real sequence: the four chapters and the mill stages.",
+      "Do keep every claim checkable and render missing data as the Slate placeholder.",
+      "Do keep the thread the only scroll-linked motion, and draw it complete under reduced motion.",
+      "Do use the white logos on Ink, Deep Teal and photographs."
+    ],
+    "donts": [
+      "Don't use Veola teal as text or as a ground behind text.",
+      "Don't add shadows, gradients over photographs, or radii other than 2px.",
+      "Don't use uppercase, tracked labels, or a small line above a heading.",
+      "Don't add arrows or glyph icons to links or buttons.",
+      "Don't add scroll-fade or other scroll effects beyond the thread.",
+      "Don't use violet as text below 24px."
+    ]
+  }
+}

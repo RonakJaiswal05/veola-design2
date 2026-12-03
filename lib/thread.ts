@@ -7,9 +7,9 @@
 
 export const THREAD_W = 64;
 
-export const GREY = "#ADB2B7"; // slate mixed 50% with white
+export const GREY = "#8A8C8C"; // fibre grey from brand/patterns/yarn_strand.svg
 export const TEAL = "#14A8A6"; // Veola teal: graphics only, never text
-export const TEAL_DARK = "#0D7F7D"; // twist grooves, between teal and deep teal
+export const TEAL_DARK = "#0B6E6C"; // twist grooves: --veola-teal-deep
 
 export type ThreadStops = {
   /** y (px) where the loose cotton starts to be drawn into a sliver */
